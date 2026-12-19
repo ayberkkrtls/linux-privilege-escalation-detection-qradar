@@ -1,0 +1,15 @@
+SELECT DATEFORMAT(starttime,'yyyy-MM-dd HH:mm:ss') AS 'Time',
+       username, sourceip,
+       "Linux Audit AUID" AS 'AUID',
+       "Linux Audit EUID" AS 'EUID',
+       "Linux Audit Executable" AS 'Executable',
+       "Linux Audit Syscall" AS 'Syscall',
+       "Linux Audit Success" AS 'Success',
+       "Linux Audit Event ID" AS 'Audit ID',
+       RULENAME(creEventList) AS 'Matched Rules'
+FROM events
+WHERE "Linux Audit Key" = 'kernel_modules'
+  AND "Linux Audit Syscall" IN (175, 313)
+  AND "Linux Audit Success" = 'no'
+ORDER BY starttime DESC
+LAST 24 HOURS

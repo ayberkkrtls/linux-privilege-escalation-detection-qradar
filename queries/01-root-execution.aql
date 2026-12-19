@@ -1,0 +1,17 @@
+SELECT DATEFORMAT(starttime,'yyyy-MM-dd HH:mm:ss') AS 'Time',
+       username, sourceip,
+       "Linux Audit AUID" AS 'AUID',
+       "Linux Audit EUID" AS 'EUID',
+       "Linux Audit PID" AS 'PID',
+       "Linux Audit PPID" AS 'PPID',
+       "Linux Audit Executable" AS 'Executable',
+       "Linux Audit Event ID" AS 'Audit ID',
+       RULENAME(creEventList) AS 'Matched Rules'
+FROM events
+WHERE "Linux Audit Key" = 'root_exec'
+  AND "Linux Audit AUID" >= 1000
+  AND "Linux Audit AUID" != 4294967295
+  AND "Linux Audit EUID" = 0
+  AND "Linux Audit Success" = 'yes'
+ORDER BY starttime DESC
+LAST 1 HOURS

@@ -1,0 +1,5 @@
+SELECT COUNT(*) AS 'Matches'
+FROM events
+WHERE RULENAME(creEventList)
+ILIKE '%Multiple Failed Kernel Module Load Attempts%'
+LAST 5 MINUTES

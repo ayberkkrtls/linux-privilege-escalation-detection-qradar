@@ -1,0 +1,5 @@
+# LAB ONLY — review and merge with existing rules; do not replace policy.
+# Debian x86-64, login UID >=1000. No -D or immutable rule included.
+-a always,exit -F arch=b64 -S execve,execveat -F euid=0 -F auid>=1000 -F auid!=-1 -F success=1 -F key=root_exec
+-a always,exit -F arch=b64 -S setuid,setgid,setreuid,setregid,setresuid,setresgid -F auid>=1000 -F auid!=-1 -F key=identity_change
+-a always,exit -F arch=b64 -S init_module,delete_module,finit_module -F key=kernel_modules

@@ -1,0 +1,7 @@
+SELECT "Linux Audit Kernel Module" AS 'Module',
+       SUM(eventcount) AS 'Event Count'
+FROM events
+WHERE "Linux Audit Kernel Module" IS NOT NULL
+GROUP BY "Linux Audit Kernel Module"
+ORDER BY "Event Count" DESC
+LAST 24 HOURS

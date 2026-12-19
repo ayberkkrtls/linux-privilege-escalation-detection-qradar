@@ -1,0 +1,5 @@
+# LAB ONLY: choose the actual audit plugin facility and collector address.
+# 192.0.2.10 is a documentation placeholder, NOT the actual collector.
+# Do not add this if your existing configuration already forwards the same logs.
+# TCP in this example has no TLS.
+local1.* action(type="omfwd" target="192.0.2.10" port="514" protocol="tcp")

@@ -1,0 +1,13 @@
+SELECT DATEFORMAT(starttime,'yyyy-MM-dd HH:mm:ss') AS 'Time',
+       QIDNAME(qid) AS 'Event Name', sourceip,
+       "Linux Audit Event ID" AS 'Audit ID',
+       "Linux Audit Kernel Module" AS 'Module',
+       "Linux Audit Syscall" AS 'Syscall',
+       "Linux Audit Success" AS 'Success',
+       "Linux Audit AUID" AS 'AUID',
+       RULENAME(creEventList) AS 'Matched Rules'
+FROM events
+WHERE "Linux Audit Key" = 'kernel_modules'
+   OR "Linux Audit Kernel Module" IS NOT NULL
+ORDER BY starttime DESC
+LAST 1 HOURS
